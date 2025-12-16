@@ -11,7 +11,7 @@ pipeline {
 
     stage('Checkout') {
       steps {
-        git 'https://github.com/REPLACE_WITH_YOUR_REPO.git'
+        git 'https://github.com/Giridarun0504/jenkins-eks-full-project.git'
       }
     }
 
