@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-eks-app
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: jenkins-eks
+  template:
+    metadata:
+      labels:
+        app: jenkins-eks
+    spec:
+      containers:
+      - name: jenkins-eks
+        image: 447239691587.dkr.ecr.eu-north-1.amazonaws.com/jenkins-eks:IMAGE_TAG
+        ports:
+        - containerPort: 5000
